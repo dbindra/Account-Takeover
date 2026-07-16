@@ -3,7 +3,9 @@ Title: Improper OAuth Account Linking Allows Persistent Unauthorized Access (Pre
 VRT: Server Security Misconfiguration > OAuth Misconfiguration > Account Takeover
 
 Summary:
-[Target] allows an attacker to create an email/password account using a victim's email address without verifying ownership. If the victim later authenticates via [OAuth Provider] using the same email, the platform automatically links the identity to the existing attacker-created account without email re-verification or explicit confirmation. The attacker's original password remains valid, granting persistent access to the victim's account and future data.
+[Target] allows an attacker to create an email/password account using a victim's email address without verifying ownership. If the victim later authenticates via [OAuth Provider] using the same email, 
+the platform automatically links the identity to the existing attacker-created account without email re-verification or explicit confirmation. The attacker's original password remains valid, granting 
+persistent access to the victim's account and future data.
 
 Steps to Repeoduce:
 1. Register a new account on the target platform using email/password with the victim's email address (e.g., victim@example.com), setting an attacker-controlled password.
