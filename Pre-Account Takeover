@@ -1,0 +1,29 @@
+Title: Improper OAuth Account Linking Allows Persistent Unauthorized Access (Pre-Account Takeover)
+
+VRT: Server Security Misconfiguration > OAuth Misconfiguration > Account Takeover
+
+Summary:
+[Target] allows an attacker to create an email/password account using a victim's email address without verifying ownership. If the victim later authenticates via [OAuth Provider] using the same email, the platform automatically links the identity to the existing attacker-created account without email re-verification or explicit confirmation. The attacker's original password remains valid, granting persistent access to the victim's account and future data.
+
+Steps to Repeoduce:
+1. Register a new account on the target platform using email/password with the victim's email address (e.g., victim@example.com), setting an attacker-controlled password.
+2. Log out of the attacker-created account.
+3. In a separate browser or incognito window, sign in to the platform using "Continue with [OAuth Provider]" (e.g., Google) with the same victim email address.
+4. Observe that the platform automatically links the OAuth identity to the existing email/password account without requiring email verification or an account-linking confirmation.
+5. While authenticated via OAuth, create or modify content (e.g., posts, profile information, saved items) to simulate genuine victim activity.
+6. Log out of the OAuth session and sign back in using the original email/password credentials created in Step 1.
+7. Observe that login succeeds and the attacker can access and modify all content created during the OAuth session, including profile information and newly created data.
+8. Repeat the same process on a business/organization account variant (if supported by the platform) and observe identical behavior.
+
+Impact:
+
+1. Persistent unauthorized access to victim's account via attacker-retained credentials
+2. Read/modify access to all victim-created content post-linking
+3. No indication to victim that a second authentication method remains active
+4. Attack requires only knowledge of victim's email address, executed before their first OAuth login
+
+Root Cause:
+Platform links OAuth identity to pre-existing password-based account without verifying email ownership or invalidating existing credentials at link time.
+
+Limitation (include for credibility/scope honesty):
+Full account deletion/critical actions may still require email confirmation — clarify what the attacker cannot do, to keep severity claims accurate.
